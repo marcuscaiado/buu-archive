@@ -145,104 +145,26 @@
     </section>
 
     <!-- =========================================================
-         CHAPTER 01: EXPLODED MECHANICAL HARDWARE ASSEMBLY + 360° SPIN
+         CHAPTER 01: BUU-M1 WIRELESS — WEBGL 3D MECHANICAL ASSEMBLY
          ========================================================= -->
     <section class="scroll-chapter chapter-hardware" id="chapter-hardware" data-chapter="hardware">
-      <div class="sticky-stage">
+      <div class="sticky-stage hw-webgl-stage">
         <div class="chapter-chrome">
           <div class="chapter-id">
             <span class="chapter-num">CAPÍTULO 01</span>
-            <span class="chapter-jp jp">分解・精密組立</span>
+            <span class="chapter-jp jp">BUU-M1 // 精密分解</span>
           </div>
-          <div class="chapter-phase" data-phase-label>01 / ZOOM EXPLODIDO — 5 CAMADAS</div>
+          <div class="chapter-phase" data-phase-label>01 / ESTABELECIMENTO</div>
         </div>
 
-        <div class="chapter-header hw-header">
-          <h2 class="chapter-title">Engenharia Explodida.<br /><span>Mouse Wireless &amp; Controle Pro.</span></h2>
-          <div class="hw-switcher" role="tablist" aria-label="Selecionar hardware para montagem explodida">
-            <button type="button" class="hw-switch-btn is-active" data-hw-mode="mouse" role="tab" aria-selected="true">
-              <span class="hw-code">BUU-M1</span>
-              <span>Mouse Wireless</span>
-            </button>
-            <button type="button" class="hw-switch-btn" data-hw-mode="controller" role="tab" aria-selected="false">
-              <span class="hw-code">BUU-C1</span>
-              <span>Controle Pro</span>
-            </button>
-          </div>
+        <div class="hw-webgl-viewport" id="buuM1Stage" tabindex="0" aria-label="Visualização 3D interativa de montagem mecânica do mouse BUU-M1 Wireless. Role para montar ou arraste para girar 360 graus.">
+          <canvas id="buuM1Canvas" class="hw-webgl-canvas"></canvas>
+          <div class="hw-webgl-loader" id="buuM1Loader">Carregando engenharia 3D BUU-M1…</div>
         </div>
 
-        <div class="assembly-arena hw-arena">
-          <!-- Precision Hairline Leader Callouts (update dynamically per mode) -->
-          <div class="spec-callout hw-callout pos-tl" data-hw-callout="0">
-            <span class="callout-dot"></span>
-            <div class="callout-body">
-              <span class="callout-kicker" data-hw-kicker>01.A // ÓPTICA</span>
-              <strong data-hw-title>Sensor Óptico 26K</strong>
-              <span data-hw-sub>650 IPS + PTFE virgem</span>
-            </div>
-          </div>
-
-          <div class="spec-callout hw-callout pos-tr" data-hw-callout="1">
-            <span class="callout-dot gold"></span>
-            <div class="callout-body">
-              <span class="callout-kicker" data-hw-kicker>01.B // PCB &amp; ATUAÇÃO</span>
-              <strong data-hw-title>Switches Ópticos 0.2ms</strong>
-              <span data-hw-sub>Trilhas em ouro + 90M cliques</span>
-            </div>
-          </div>
-
-          <div class="spec-callout hw-callout pos-bl" data-hw-callout="2">
-            <span class="callout-dot gold"></span>
-            <div class="callout-body">
-              <span class="callout-kicker" data-hw-kicker>01.C // ENERGIA</span>
-              <strong data-hw-title>Dock Magnético M-Crest</strong>
-              <span data-hw-sub>Pinos pogo banhados a ouro</span>
-            </div>
-          </div>
-
-          <div class="spec-callout hw-callout pos-br" data-hw-callout="3">
-            <span class="callout-dot"></span>
-            <div class="callout-body">
-              <span class="callout-kicker" data-hw-kicker>01.D // EXTERIOR</span>
-              <strong data-hw-title>Chassi Matte Pink</strong>
-              <span data-hw-sub>Polímero soft-touch 58g</span>
-            </div>
-          </div>
-
-          <!-- 3D Exploded Mechanical Assembly Viewport -->
-          <div class="hw-stage-viewport" data-drag-stage="hardware" tabindex="0" aria-label="Montagem mecânica explodida 3D do hardware. Arraste ou use as setas do teclado para girar 360 graus.">
-            <div class="hw-camera" data-hw-camera>
-              <div class="hw-pedestal-shadow" data-hw-shadow aria-hidden="true"></div>
-              <div class="hw-lock-ring" data-hw-lock-ring aria-hidden="true"></div>
-              <!-- 5 Mechanical Layers injected/swapped by app.js -->
-              <div class="hw-stack" id="hwStack" data-hw-stack></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5-Layer Sequential Lock Telemetry + 360° Ring HUD -->
-        <div class="chapter-hud hw-hud">
-          <div class="hw-step-strip" id="hwStepStrip" aria-label="Progresso de encaixe das peças">
-            <span class="hw-step" data-hw-step="0"><i>1</i><em>Dock</em></span>
-            <span class="hw-step" data-hw-step="1"><i>2</i><em>Base 26K</em></span>
-            <span class="hw-step" data-hw-step="2"><i>3</i><em>PCB</em></span>
-            <span class="hw-step" data-hw-step="3"><i>4</i><em>Internos</em></span>
-            <span class="hw-step" data-hw-step="4"><i>5</i><em>Carcaça</em></span>
-          </div>
-
-          <div class="hw-hud-right">
-            <div class="drag-hint">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-              <span>Arraste ou ← → para girar 360°</span>
-            </div>
-            <div class="spin-meter">
-              <svg class="spin-ring" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-                <circle class="ring-track" cx="18" cy="18" r="15.5"></circle>
-                <circle class="ring-fill" cx="18" cy="18" r="15.5" data-ring-fill></circle>
-              </svg>
-              <span class="spin-deg" data-deg-readout>0°</span>
-            </div>
-          </div>
+        <div class="hw-minimal-caption" aria-live="polite">
+          <h2 id="hwCaptionTitle">BUU-M1 Wireless.</h2>
+          <p id="hwCaptionSub">Engenharia interna em 14 módulos independentes.</p>
         </div>
       </div>
     </section>
@@ -562,6 +484,16 @@
     </div>
   </aside>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+  <script src="./vendor/gsap.min.js" defer></script>
+  <script src="./vendor/ScrollTrigger.min.js" defer></script>
   <script src="./app.js" defer></script>
+  <script type="module" src="./buu-m1-webgl.js"></script>
 </body>
 </html>
