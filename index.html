@@ -145,98 +145,103 @@
     </section>
 
     <!-- =========================================================
-         CHAPTER 01: HARDWARE ASSEMBLY + 360° SPIN
+         CHAPTER 01: EXPLODED MECHANICAL HARDWARE ASSEMBLY + 360° SPIN
          ========================================================= -->
-    <section class="scroll-chapter" id="chapter-hardware" data-chapter="hardware">
+    <section class="scroll-chapter chapter-hardware" id="chapter-hardware" data-chapter="hardware">
       <div class="sticky-stage">
         <div class="chapter-chrome">
           <div class="chapter-id">
             <span class="chapter-num">CAPÍTULO 01</span>
-            <span class="chapter-jp jp">ハードウェア組立</span>
+            <span class="chapter-jp jp">分解・精密組立</span>
           </div>
-          <div class="chapter-phase" data-phase-label>01 / MONTAGEM DOS COMPONENTES</div>
+          <div class="chapter-phase" data-phase-label>01 / ZOOM EXPLODIDO — 5 CAMADAS</div>
         </div>
 
-        <div class="chapter-header">
-          <h2 class="chapter-title">Hardware de Precisão.<br /><span>Mouse Wireless &amp; Controle Pro.</span></h2>
-          <p class="chapter-desc">Bases magnéticas com emblema M em ouro escovado, chassi em rosa chiclete fosco e resposta óptica instantânea.</p>
+        <div class="chapter-header hw-header">
+          <h2 class="chapter-title">Engenharia Explodida.<br /><span>Mouse Wireless &amp; Controle Pro.</span></h2>
+          <div class="hw-switcher" role="tablist" aria-label="Selecionar hardware para montagem explodida">
+            <button type="button" class="hw-switch-btn is-active" data-hw-mode="mouse" role="tab" aria-selected="true">
+              <span class="hw-code">BUU-M1</span>
+              <span>Mouse Wireless</span>
+            </button>
+            <button type="button" class="hw-switch-btn" data-hw-mode="controller" role="tab" aria-selected="false">
+              <span class="hw-code">BUU-C1</span>
+              <span>Controle Pro</span>
+            </button>
+          </div>
         </div>
 
-        <div class="assembly-arena">
-          <!-- Floating Spec Callouts (converge 0% -> 65%) -->
-          <div class="spec-callout pos-tl" data-callout data-dx="-140" data-dy="-70">
+        <div class="assembly-arena hw-arena">
+          <!-- Precision Hairline Leader Callouts (update dynamically per mode) -->
+          <div class="spec-callout hw-callout pos-tl" data-hw-callout="0">
             <span class="callout-dot"></span>
             <div class="callout-body">
-              <span class="callout-kicker">01.A // ÓPTICA</span>
-              <strong>Sensor Óptico 26K</strong>
-              <span>Rastreamento 650 IPS sem aceleração</span>
+              <span class="callout-kicker" data-hw-kicker>01.A // ÓPTICA</span>
+              <strong data-hw-title>Sensor Óptico 26K</strong>
+              <span data-hw-sub>650 IPS + PTFE virgem</span>
             </div>
           </div>
 
-          <div class="spec-callout pos-tr" data-callout data-dx="140" data-dy="-65">
+          <div class="spec-callout hw-callout pos-tr" data-hw-callout="1">
             <span class="callout-dot gold"></span>
             <div class="callout-body">
-              <span class="callout-kicker">01.B // ENERGIA</span>
-              <strong>Dock Magnético M-Crest</strong>
-              <span>Acoplamento por indução + pino banhado a ouro</span>
+              <span class="callout-kicker" data-hw-kicker>01.B // PCB &amp; ATUAÇÃO</span>
+              <strong data-hw-title>Switches Ópticos 0.2ms</strong>
+              <span data-hw-sub>Trilhas em ouro + 90M cliques</span>
             </div>
           </div>
 
-          <div class="spec-callout pos-bl" data-callout data-dx="-135" data-dy="75">
+          <div class="spec-callout hw-callout pos-bl" data-hw-callout="2">
+            <span class="callout-dot gold"></span>
+            <div class="callout-body">
+              <span class="callout-kicker" data-hw-kicker>01.C // ENERGIA</span>
+              <strong data-hw-title>Dock Magnético M-Crest</strong>
+              <span data-hw-sub>Pinos pogo banhados a ouro</span>
+            </div>
+          </div>
+
+          <div class="spec-callout hw-callout pos-br" data-hw-callout="3">
             <span class="callout-dot"></span>
             <div class="callout-body">
-              <span class="callout-kicker">01.C // ACABAMENTO</span>
-              <strong>Chassi Matte Pink</strong>
-              <span>Polímero soft-touch antibrilho 58g</span>
+              <span class="callout-kicker" data-hw-kicker>01.D // EXTERIOR</span>
+              <strong data-hw-title>Chassi Matte Pink</strong>
+              <span data-hw-sub>Polímero soft-touch 58g</span>
             </div>
           </div>
 
-          <div class="spec-callout pos-br" data-callout data-dx="135" data-dy="70">
-            <span class="callout-dot gold"></span>
-            <div class="callout-body">
-              <span class="callout-kicker">01.D // ATUAÇÃO</span>
-              <strong>Switch Óptico 0.2ms</strong>
-              <span>90 milhões de cliques + gatilhos Hall Effect</span>
-            </div>
-          </div>
-
-          <!-- 3D Spin Showcase Card (Interactive Drag + Scroll 360°) -->
-          <div class="stage-3d-viewport" data-drag-stage="hardware" tabindex="0" aria-label="Visualização 3D interativa do Mouse Wireless e Controle Pro. Arraste para girar 360 graus.">
-            <div class="stage-3d-card" data-spin-card>
-              <div class="stage-3d-face stage-3d-front">
-                <img src="./assets/docks-buu.jpg" alt="Mouse Wireless e Controle Pro Majin Boo Gordo em seus docks magnéticos de carregamento" loading="eager" />
-                <div class="specular-sweep" data-specular></div>
-                <div class="stage-corner-stamp">M-DOCK // 2.4GHZ</div>
-              </div>
-              <div class="stage-3d-face stage-3d-back" aria-hidden="true">
-                <div class="back-spec-sheet">
-                  <div class="back-emblem">M</div>
-                  <span class="back-eyebrow">BUU HARDWARE DIVISION // 魔人ブウ</span>
-                  <h3>Série Dock Magnético</h3>
-                  <dl class="back-specs">
-                    <div><dt>Sensor</dt><dd>26.000 DPI Óptico</dd></div>
-                    <div><dt>Polling Rate</dt><dd>4000 Hz Wireless</dd></div>
-                    <div><dt>Bateria</dt><dd>85h + Base Indutiva</dd></div>
-                    <div><dt>Acabamento</dt><dd>Matte Pink / Ouro M</dd></div>
-                  </dl>
-                </div>
-              </div>
+          <!-- 3D Exploded Mechanical Assembly Viewport -->
+          <div class="hw-stage-viewport" data-drag-stage="hardware" tabindex="0" aria-label="Montagem mecânica explodida 3D do hardware. Arraste ou use as setas do teclado para girar 360 graus.">
+            <div class="hw-camera" data-hw-camera>
+              <div class="hw-pedestal-shadow" data-hw-shadow aria-hidden="true"></div>
+              <div class="hw-lock-ring" data-hw-lock-ring aria-hidden="true"></div>
+              <!-- 5 Mechanical Layers injected/swapped by app.js -->
+              <div class="hw-stack" id="hwStack" data-hw-stack></div>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Telemetry Bar -->
-        <div class="chapter-hud">
-          <div class="drag-hint">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-            <span>Arraste o produto para girar 360°</span>
+        <!-- 5-Layer Sequential Lock Telemetry + 360° Ring HUD -->
+        <div class="chapter-hud hw-hud">
+          <div class="hw-step-strip" id="hwStepStrip" aria-label="Progresso de encaixe das peças">
+            <span class="hw-step" data-hw-step="0"><i>1</i><em>Dock</em></span>
+            <span class="hw-step" data-hw-step="1"><i>2</i><em>Base 26K</em></span>
+            <span class="hw-step" data-hw-step="2"><i>3</i><em>PCB</em></span>
+            <span class="hw-step" data-hw-step="3"><i>4</i><em>Internos</em></span>
+            <span class="hw-step" data-hw-step="4"><i>5</i><em>Carcaça</em></span>
           </div>
-          <div class="spin-meter">
-            <svg class="spin-ring" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-              <circle class="ring-track" cx="18" cy="18" r="15.5"></circle>
-              <circle class="ring-fill" cx="18" cy="18" r="15.5" data-ring-fill></circle>
-            </svg>
-            <span class="spin-deg" data-deg-readout>0°</span>
+
+          <div class="hw-hud-right">
+            <div class="drag-hint">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              <span>Arraste ou ← → para girar 360°</span>
+            </div>
+            <div class="spin-meter">
+              <svg class="spin-ring" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+                <circle class="ring-track" cx="18" cy="18" r="15.5"></circle>
+                <circle class="ring-fill" cx="18" cy="18" r="15.5" data-ring-fill></circle>
+              </svg>
+              <span class="spin-deg" data-deg-readout>0°</span>
+            </div>
           </div>
         </div>
       </div>
