@@ -145,7 +145,7 @@
     </section>
 
     <!-- =========================================================
-         CHAPTER 01: BUU-M1 WIRELESS — WEBGL 3D MECHANICAL ASSEMBLY
+         CHAPTER 01: BUU-M1 WIRELESS — CYCLES 3D MECHANICAL ASSEMBLY
          ========================================================= -->
     <section class="scroll-chapter chapter-hardware" id="chapter-hardware" data-chapter="hardware">
       <div class="sticky-stage hw-webgl-stage">
@@ -157,9 +157,9 @@
           <div class="chapter-phase" data-phase-label>01 / ESTABELECIMENTO</div>
         </div>
 
-        <div class="hw-webgl-viewport" id="buuM1Stage" tabindex="0" aria-label="Visualização 3D interativa de montagem mecânica do mouse BUU-M1 Wireless. Role para montar ou arraste para girar 360 graus.">
+        <div class="hw-webgl-viewport" id="buuM1Stage" aria-label="Sequência cinematográfica de montagem mecânica do mouse BUU-M1 Wireless controlada pelo scroll.">
           <canvas id="buuM1Canvas" class="hw-webgl-canvas"></canvas>
-          <div class="hw-webgl-loader" id="buuM1Loader">Carregando engenharia 3D BUU-M1…</div>
+          <div class="hw-webgl-loader" id="buuM1Loader">Carregando sequência Cycles BUU-M1…</div>
         </div>
 
         <div class="hw-minimal-caption" aria-live="polite">
@@ -484,16 +484,9 @@
     </div>
   </aside>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three.module.js"
-      }
-    }
-  </script>
   <script src="./vendor/gsap.min.js" defer></script>
   <script src="./vendor/ScrollTrigger.min.js" defer></script>
   <script src="./app.js" defer></script>
-  <script type="module" src="./buu-m1-webgl.js"></script>
+  <script src="./buu-m1-sequence.js" defer></script>
 </body>
 </html>

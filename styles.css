@@ -477,11 +477,16 @@ a {
 }
 
 .hw-webgl-stage {
-  background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.72) 0%, var(--bg) 72%);
+  background: linear-gradient(180deg, #c6c6c6 0%, #cccccc 52%, #d2d2d2 100%);
 }
 
 [data-theme="dark"] .hw-webgl-stage {
-  background: radial-gradient(circle at 50% 46%, #191a21 0%, #0b0b0e 72%);
+  background: linear-gradient(180deg, #c6c6c6 0%, #cccccc 52%, #d2d2d2 100%);
+  --ink: #111114;
+  --ink-muted: #46464f;
+  --pink-text: #b31964;
+  --border: rgba(17, 17, 20, 0.14);
+  --surface: rgba(255, 255, 255, 0.55);
 }
 
 .hw-webgl-viewport {
@@ -491,19 +496,16 @@ a {
   max-width: 1400px;
   margin: 0 auto;
   min-height: 0;
-  cursor: grab;
+  cursor: default;
   outline: none;
-  touch-action: pan-y;
-}
-
-.hw-webgl-viewport:active {
-  cursor: grabbing;
 }
 
 .hw-webgl-canvas {
   display: block;
   width: 100%;
   height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 74%, transparent 100%);
 }
 
 .hw-webgl-loader {
@@ -523,7 +525,7 @@ a {
   width: 100%;
   margin: 0 auto;
   text-align: center;
-  padding-bottom: 6px;
+  padding: 6px 0 14px;
   pointer-events: none;
 }
 
