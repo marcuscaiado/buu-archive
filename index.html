@@ -1,492 +1,399 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BUU ARCHIVE // 魔人ブウ — Arquivo & Hardware Majin Boo Gordo</title>
-  <meta name="description" content="Arquivo editorial minimalista e showcase de hardware sob medida, vestuário 600gsm e peças 1-of-1 dedicadas exclusivamente ao Majin Boo Gordo (魔人ブウ)." />
+  <title>BUU — Hardware Sem Fio & Engenharia 3D</title>
+  <meta
+    name="description"
+    content="Coleção curada de periféricos sem fio 2.4 GHz com dongle USB e base magnética: Mouse, Controle, Teclado 75% e Caixa de Som com inspeção 3D quadro a quadro."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Minimalist Top Chrome (AIDN.jp + Apple) -->
+  <!-- Minimalist Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="BUU ARCHIVE Início">
+      <button
+        type="button"
+        class="icon-btn menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir navegação"
+        aria-expanded="false"
+      >
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <a href="#top" class="brand" aria-label="BUU Início">
         <span class="brand-mark" aria-hidden="true">M</span>
-        <span class="brand-text">BUU ARCHIVE <span class="brand-sep">//</span> <span class="jp">魔人ブウ</span></span>
+        <span class="brand-text">BUU <span class="brand-sep">//</span> HARDWARE</span>
       </a>
 
-      <nav class="header-nav" aria-label="Navegação Principal">
-        <a href="#chapter-hardware">01 Hardware</a>
-        <a href="#chapter-apparel">02 Vestuário</a>
-        <a href="#chapter-setup">03 Desk Setup</a>
-        <a href="#contents">Arquivo</a>
+      <nav class="header-nav" aria-label="Periféricos">
+        <button type="button" data-switch-item="mouse" class="is-active">Mouse</button>
+        <button type="button" data-switch-item="controle">Controle</button>
+        <button type="button" data-switch-item="teclado">Teclado</button>
+        <button type="button" data-switch-item="caixa-de-som">Caixa de Som</button>
+        <a href="#chapter-setup">Setup</a>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar modo claro e escuro" title="Alternar tema">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Alternar modo claro ou escuro"
+          title="Alternar tema"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
         </button>
 
-        <button class="vault-btn" id="vaultToggle" type="button" aria-label="Abrir Cofre" aria-controls="vaultDrawer" aria-expanded="false">
-          <span class="vault-label">Cofre</span>
+        <button type="button" class="vault-btn" id="vaultBtn" aria-label="Abrir cofre">
+          <span>Cofre</span>
           <span class="vault-count" id="vaultCount">0</span>
-        </button>
-
-        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="menuDrawer" aria-expanded="false">
-          <span class="menu-bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Slide-out Minimalist Menu Drawer -->
+  <!-- Minimal Menu Drawer -->
   <div class="drawer-backdrop" id="menuBackdrop" hidden></div>
-  <aside class="slide-drawer menu-drawer" id="menuDrawer" aria-label="Menu de Navegação" aria-hidden="true">
-    <div class="drawer-header">
-      <span class="drawer-eyebrow">ÍNDICE // <span class="jp">目次</span></span>
-      <button class="icon-btn" id="menuClose" type="button" aria-label="Fechar menu">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
+  <aside class="drawer drawer-left" id="menuDrawer" aria-label="Navegação do site" hidden>
+    <div class="drawer-head">
+      <span class="drawer-title">Navegação · <span class="jp">魔人ブウ</span></span>
+      <button type="button" class="icon-btn" id="menuClose" aria-label="Fechar menu">✕</button>
     </div>
-    <nav class="menu-links">
-      <a href="#top" class="menu-link" data-close-menu>
-        <span class="menu-num">00</span>
-        <span class="menu-title">Abertura Editorial</span>
-        <span class="menu-jp jp">序章</span>
-      </a>
-      <a href="#chapter-hardware" class="menu-link" data-close-menu>
+    <nav class="menu-list">
+      <a href="#chapter-hardware" class="menu-link" data-switch-item="mouse">
         <span class="menu-num">01</span>
-        <span class="menu-title">Montagem de Hardware</span>
-        <span class="menu-jp jp">機器</span>
+        <span class="menu-title">Mouse Sem Fio + Dock</span>
+        <span class="menu-jp">マウス</span>
       </a>
-      <a href="#chapter-apparel" class="menu-link" data-close-menu>
+      <a href="#chapter-hardware" class="menu-link" data-switch-item="controle">
         <span class="menu-num">02</span>
-        <span class="menu-title">Vestuário 600gsm &amp; Designer</span>
-        <span class="menu-jp jp">衣装</span>
+        <span class="menu-title">Controle Sem Fio + Dock</span>
+        <span class="menu-jp">コントローラ</span>
       </a>
-      <a href="#chapter-setup" class="menu-link" data-close-menu>
+      <a href="#chapter-hardware" class="menu-link" data-switch-item="teclado">
         <span class="menu-num">03</span>
-        <span class="menu-title">Full Desk Setup</span>
-        <span class="menu-jp jp">空間</span>
+        <span class="menu-title">Teclado Mecânico 75%</span>
+        <span class="menu-jp">キーボード</span>
       </a>
-      <a href="#contents" class="menu-link" data-close-menu>
+      <a href="#chapter-hardware" class="menu-link" data-switch-item="caixa-de-som">
         <span class="menu-num">04</span>
-        <span class="menu-title">Arquivo Completo (8 Peças)</span>
-        <span class="menu-jp jp">記録</span>
+        <span class="menu-title">Caixa de Som Acústica</span>
+        <span class="menu-jp">スピーカー</span>
+      </a>
+      <a href="#chapter-setup" class="menu-link">
+        <span class="menu-num">05</span>
+        <span class="menu-title">Setup Completo na Mesa</span>
+        <span class="menu-jp">デスクトップ</span>
       </a>
     </nav>
     <div class="menu-footer">
-      <p class="menu-meta">FAT MAJIN BUU ARCHIVE<br />CURADORIA MONOCROMÁTICA &amp; ROSA CHICLETE<br />ED. PERMANENTE — TÓQUIO / SÃO PAULO</p>
+      <p class="menu-meta">PERIFÉRICOS SEM FIO 2.4 GHZ · DONGLE USB · BASE MAGNÉTICA</p>
     </div>
   </aside>
 
   <main id="top">
-    <!-- Editorial Hero -->
-    <section class="hero">
+    <!-- Hero + Architectural 4-Item Selector -->
+    <section class="hero hero-compact" id="itemSelectorSection" aria-label="Seleção de itens">
       <div class="hero-inner">
-        <div class="hero-meta reveal-on-load">
-          <span class="pill-tag">COLEÇÃO PERMANENTE</span>
-          <span class="hero-jp jp">魔人ブウ・アーカイブ 001</span>
+        <div class="hero-kicker reveal-on-load">
+          <span class="pill-tag">SEM FIO 2.4 GHZ · DONGLE USB</span>
+          <span class="jp">魔人ブウ // HARDWARE STUDIO</span>
         </div>
 
         <h1 class="hero-title reveal-on-load">
-          Majin Boo Gordo.<br />
-          <span class="hero-title-accent">Forma inocente. Peso absoluto.</span>
+          Engenharia rosa fosca.<br />
+          <span>Sem fios. Na base.</span>
         </h1>
 
-        <p class="hero-lead reveal-on-load">
-          Um arquivo editorial dedicado exclusivamente à silhueta colossal de <strong>Fat Majin Buu</strong>.
-          Periféricos sem fio com docks magnéticos, moletom boxy de 600gsm e peças 1-of-1 de designer em rosa chiclete fosco e ouro escovado.
+        <p class="hero-sub reveal-on-load">
+          Selecione qualquer item abaixo e role a página para desmontar seus componentes internos, revelar o dongle 2.4 GHz e acompanhar o encaixe completo em 360°.
         </p>
 
-        <div class="hero-actions reveal-on-load">
-          <a href="#contents" class="btn-primary">Explorar Arquivo</a>
-          <a href="#chapter-hardware" class="btn-ghost">
-            <span>Iniciar Montagem 360°</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </a>
-        </div>
+        <div class="item-selector-grid reveal-on-load" id="itemSelectorGrid">
+          <button type="button" class="item-card is-active" data-item-card="mouse">
+            <div class="item-card-media">
+              <img src="./assets/buu-m1-seq/frame_0120.webp" alt="Mouse Sem Fio + Dock" loading="eager" />
+              <span class="item-card-badge">2.4 GHz · Dongle USB</span>
+            </div>
+            <div class="item-card-body">
+              <div class="item-card-top">
+                <h3 class="item-card-title">Mouse</h3>
+                <span class="item-card-price">R$ 890</span>
+              </div>
+              <p class="item-card-desc">Sensor óptico PAW3950, rolagem e botões laterais dourados, emblema M e base magnética iluminada.</p>
+              <div class="item-card-foot">
+                <span>Explorar montagem 3D ↓</span>
+                <span>49 g</span>
+              </div>
+            </div>
+          </button>
 
-        <div class="hero-index-strip reveal-on-load" aria-label="Resumo dos capítulos">
-          <a href="#chapter-hardware" class="index-cell">
-            <span class="index-num">01</span>
-            <span class="index-name">Mouse &amp; Controle + Docks</span>
-          </a>
-          <a href="#chapter-apparel" class="index-cell">
-            <span class="index-num">02</span>
-            <span class="index-name">Hoodie 600gsm &amp; Designer</span>
-          </a>
-          <a href="#chapter-setup" class="index-cell">
-            <span class="index-num">03</span>
-            <span class="index-name">Setup Completo Interativo</span>
-          </a>
-          <a href="#contents" class="index-cell">
-            <span class="index-num">08</span>
-            <span class="index-name">Peças no Arquivo</span>
-          </a>
+          <button type="button" class="item-card" data-item-card="controle">
+            <div class="item-card-media">
+              <img src="./assets/buu-c1-seq/frame_0120.webp" alt="Controle Sem Fio + Dock" loading="eager" />
+              <span class="item-card-badge">2.4 GHz · Dongle USB</span>
+            </div>
+            <div class="item-card-body">
+              <div class="item-card-top">
+                <h3 class="item-card-title">Controle</h3>
+                <span class="item-card-price">R$ 940</span>
+              </div>
+              <p class="item-card-desc">Ergonomia simétrica bicolor, touchpad rosa fosco, analógicos Hall-effect e botões em ouro escovado.</p>
+              <div class="item-card-foot">
+                <span>Explorar montagem 3D ↓</span>
+                <span>DualSense</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="item-card" data-item-card="teclado">
+            <div class="item-card-media">
+              <img src="./assets/buu-k1-seq/frame_0120.webp" alt="Teclado Mecânico 75%" loading="eager" />
+              <span class="item-card-badge">2.4 GHz · Dongle USB</span>
+            </div>
+            <div class="item-card-body">
+              <div class="item-card-top">
+                <h3 class="item-card-title">Teclado</h3>
+                <span class="item-card-price">R$ 1.290</span>
+              </div>
+              <p class="item-card-desc">Chassi monobloco CNC em alumínio, placa champagne dourada, dupla bateria Li-Po e dongle magnético oculto.</p>
+              <div class="item-card-foot">
+                <span>Explorar montagem 3D ↓</span>
+                <span>75% Gasket</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="item-card" data-item-card="caixa-de-som">
+            <div class="item-card-media">
+              <img src="./assets/buu-s1-seq/frame_0120.webp" alt="Caixa de Som Acústica" loading="eager" />
+              <span class="item-card-badge">Bluetooth 5.3 · USB-C</span>
+            </div>
+            <div class="item-card-body">
+              <div class="item-card-top">
+                <h3 class="item-card-title">Caixa de Som</h3>
+                <span class="item-card-price">R$ 1.150</span>
+              </div>
+              <p class="item-card-desc">Gabinete acústico cápsula, tecido rosa tramado, aro dourado contínuo, DSP Classe-D e medalhão M.</p>
+              <div class="item-card-foot">
+                <span>Explorar montagem 3D ↓</span>
+                <span>2 × 30 W</span>
+              </div>
+            </div>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         CHAPTER 01: BUU-M1 WIRELESS — CYCLES 3D MECHANICAL ASSEMBLY
-         ========================================================= -->
-    <section class="scroll-chapter chapter-hardware" id="chapter-hardware" data-chapter="hardware">
+    <!-- Sticky Scroll Hardware Assembly Chapter (120 Frames Cycles GPU) -->
+    <section class="scroll-chapter chapter-hardware" id="chapter-hardware" aria-label="Inspeção 3D da engenharia interna">
       <div class="sticky-stage hw-webgl-stage">
-        <div class="chapter-chrome">
-          <div class="chapter-id">
-            <span class="chapter-num">CAPÍTULO 01</span>
-            <span class="chapter-jp jp">BUU-M1 // 精密分解</span>
+        <div class="hw-stage-header">
+          <div class="hw-stage-tabs" role="tablist" aria-label="Alternar item em 3D">
+            <button type="button" class="hw-stage-tab is-active" data-switch-item="mouse" role="tab" aria-selected="true">Mouse</button>
+            <button type="button" class="hw-stage-tab" data-switch-item="controle" role="tab" aria-selected="false">Controle</button>
+            <button type="button" class="hw-stage-tab" data-switch-item="teclado" role="tab" aria-selected="false">Teclado</button>
+            <button type="button" class="hw-stage-tab" data-switch-item="caixa-de-som" role="tab" aria-selected="false">Caixa de Som</button>
           </div>
-          <div class="chapter-phase" data-phase-label>01 / ESTABELECIMENTO</div>
         </div>
 
-        <div class="hw-webgl-viewport" id="buuM1Stage" aria-label="Sequência cinematográfica de montagem mecânica do mouse BUU-M1 Wireless controlada pelo scroll.">
-          <canvas id="buuM1Canvas" class="hw-webgl-canvas"></canvas>
-          <div class="hw-webgl-loader" id="buuM1Loader">Carregando sequência Cycles BUU-M1…</div>
+        <div class="hw-webgl-viewport" id="buuM1Stage">
+          <canvas id="buuM1Canvas" class="hw-webgl-canvas" aria-label="Sequência 3D de montagem do hardware"></canvas>
+          <div class="hw-webgl-loader" id="buuM1Loader">Carregando sequência 3D…</div>
         </div>
 
-        <div class="hw-minimal-caption" aria-live="polite">
-          <h2 id="hwCaptionTitle">BUU-M1 Wireless.</h2>
-          <p id="hwCaptionSub">Engenharia interna em 14 módulos independentes.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         CHAPTER 02: APPAREL ASSEMBLY + 360° TURN
-         ========================================================= -->
-    <section class="scroll-chapter" id="chapter-apparel" data-chapter="apparel">
-      <div class="sticky-stage">
-        <div class="chapter-chrome">
-          <div class="chapter-id">
-            <span class="chapter-num">CAPÍTULO 02</span>
-            <span class="chapter-jp jp">衣装と造形</span>
-          </div>
-          <div class="chapter-phase" data-phase-label>01 / CONSTRUÇÃO DA SILHUETA</div>
-        </div>
-
-        <div class="chapter-header">
-          <h2 class="chapter-title">Volume Escultural.<br /><span>Hoodie 600gsm &amp; Peças Designer.</span></h2>
-          <p class="chapter-desc">Proporção boxy inspirada na silhueta arredondada do Majin Boo Gordo, em fleece japonês pesado com bordado metálico em ouro.</p>
-        </div>
-
-        <div class="assembly-arena">
-          <div class="spec-callout pos-tl" data-callout data-dx="-145" data-dy="-70">
-            <span class="callout-dot"></span>
-            <div class="callout-body">
-              <span class="callout-kicker">02.A // GRAMATURA</span>
-              <strong>Algodão 600gsm</strong>
-              <span>Fleece japonês pesado, toque estruturado</span>
+        <div class="hw-bottom-hud">
+          <div class="hw-hud-row">
+            <div class="hw-hud-copy">
+              <span class="hw-phase-eyebrow" data-phase-label>01 · Arquitetura Interna &amp; Dongle 2.4 GHz</span>
+              <h2 id="hwCaptionTitle">Mouse Sem Fio + Dock</h2>
+              <p id="hwCaptionSub">Sensor óptico PAW3950, chassi interno e receptor 2.4 GHz em camadas.</p>
+            </div>
+            <div class="hw-hud-actions">
+              <button type="button" class="btn-small btn-small-ghost" id="hwDetailsBtn">Ficha técnica</button>
+              <button type="button" class="btn-small btn-small-primary" id="hwAddVaultBtn">+ Adicionar ao Cofre</button>
             </div>
           </div>
-
-          <div class="spec-callout pos-tr" data-callout data-dx="145" data-dy="-65">
-            <span class="callout-dot gold"></span>
-            <div class="callout-body">
-              <span class="callout-kicker">02.B // MODELAGEM</span>
-              <strong>Corte Boxy Fat Buu</strong>
-              <span>Ombros caídos e barra curta arquitetônica</span>
-            </div>
-          </div>
-
-          <div class="spec-callout pos-bl" data-callout data-dx="-135" data-dy="75">
-            <span class="callout-dot gold"></span>
-            <div class="callout-body">
-              <span class="callout-kicker">02.C // DETALHE</span>
-              <strong>Bordado M em Ouro</strong>
-              <span>Fio metálico denso sobre peito obsidiana</span>
-            </div>
-          </div>
-
-          <div class="spec-callout pos-br" data-callout data-dx="135" data-dy="70">
-            <span class="callout-dot"></span>
-            <div class="callout-body">
-              <span class="callout-kicker">02.D // CONSTRUÇÃO</span>
-              <strong>Capuz Duplo Estruturado</strong>
-              <span>Forro rosa chiclete fosco sem cordão</span>
-            </div>
-          </div>
-
-          <!-- Single Hero 3D Showcase for 600gsm Heavy Boxy Hoodie -->
-          <div class="stage-3d-viewport" data-drag-stage="apparel" tabindex="0" aria-label="Visualização 3D interativa do Hoodie Heavyweight Boxy 600gsm Majin Boo. Arraste para girar 360 graus.">
-            <div class="stage-3d-card" data-spin-card>
-              <div class="stage-3d-face stage-3d-front">
-                <img src="./assets/hoodie-buu.jpg" alt="Moletom Heavyweight Boxy 600gsm Majin Boo Gordo em obsidiana, rosa chiclete e ouro" />
-                <div class="specular-sweep" data-specular></div>
-                <div class="stage-corner-stamp">600GSM // BOXY FIT</div>
-              </div>
-              <div class="stage-3d-face stage-3d-back" aria-hidden="true">
-                <div class="back-spec-sheet">
-                  <div class="back-emblem">M</div>
-                  <span class="back-eyebrow">BUU ATELIER // 重厚シルエット</span>
-                  <h3>Uniforme Majin Boo Gordo</h3>
-                  <dl class="back-specs">
-                    <div><dt>Tecido</dt><dd>100% Algodão 600gsm</dd></div>
-                    <div><dt>Silhueta</dt><dd>Boxy Cropped Oversized</dd></div>
-                    <div><dt>Bordado</dt><dd>Fio Ouro Escovado</dd></div>
-                    <div><dt>Paleta</dt><dd>Obsidiana / Rosa / Ouro</dd></div>
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="chapter-hud">
-          <div class="drag-hint">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-            <span>Arraste o look para girar 360°</span>
-          </div>
-          <div class="spin-meter">
-            <svg class="spin-ring" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-              <circle class="ring-track" cx="18" cy="18" r="15.5"></circle>
-              <circle class="ring-fill" cx="18" cy="18" r="15.5" data-ring-fill></circle>
-            </svg>
-            <span class="spin-deg" data-deg-readout>0°</span>
+          <div class="hw-progress-track" aria-hidden="true">
+            <div class="hw-progress-fill" id="hwProgressFill"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         CHAPTER 03: FULL DESK SETUP ZOOM + INTERACTIVE HOTSPOTS
-         ========================================================= -->
-    <section class="scroll-chapter chapter-setup" id="chapter-setup" data-chapter="setup">
-      <div class="sticky-stage">
-        <div class="chapter-chrome">
-          <div class="chapter-id">
-            <span class="chapter-num">CAPÍTULO 03</span>
-            <span class="chapter-jp jp">完全デスク環境</span>
+    <!-- Chapter Setup: Interactive Desk Ecosystem (setup-buu.jpg) -->
+    <section class="scroll-chapter chapter-setup" id="chapter-setup" aria-label="Setup Completo na Mesa">
+      <div class="sticky-stage setup-stage">
+        <div class="chapter-header-row">
+          <div>
+            <span class="chapter-eyebrow">ECOSSISTEMA DE MESA · <span class="jp">デスク</span></span>
+            <h2 class="chapter-title">Setup Completo</h2>
           </div>
-          <div class="chapter-phase" data-phase-label>01 / ENQUADRAMENTO DO SETUP</div>
+          <p class="setup-hint">Selecione um periférico na bancada para inspecionar sua montagem em 3D.</p>
         </div>
 
-        <div class="chapter-header">
-          <h2 class="chapter-title">Ecossistema Completo.<br /><span>Mesa de Estúdio Fat Buu.</span></h2>
-          <p class="chapter-desc">Do detalhe ao plano aberto: explore cada periférico integrado tocando nos pontos interativos.</p>
-        </div>
-
-        <div class="setup-stage-wrap">
-          <div class="setup-frame">
-            <div class="setup-zoom-layer" data-setup-zoom>
-              <img src="./assets/setup-buu.jpg" alt="Desk setup completo Majin Boo Gordo com teclado 75%, mouse com dock, controle pro com dock, caixa de som e mousepad" />
-
-              <!-- 5 Interactive Hotspot Pins -->
-              <div class="hotspot-layer" data-hotspot-layer>
-                <button type="button" class="hotspot is-active" style="left: 24%; top: 58%;" data-hotspot-id="mouse-dock" aria-label="Mouse Wireless + Dock Magnético">
-                  <span class="hotspot-pulse"></span>
-                  <span class="hotspot-num">1</span>
-                </button>
-
-                <button type="button" class="hotspot" style="left: 74%; top: 44%;" data-hotspot-id="controller-dock" aria-label="Controle Pro + Dock Magnético">
-                  <span class="hotspot-pulse"></span>
-                  <span class="hotspot-num">2</span>
-                </button>
-
-                <button type="button" class="hotspot" style="left: 48%; top: 61%;" data-hotspot-id="keyboard-75" aria-label="Teclado Mecânico 75% Fat Buu">
-                  <span class="hotspot-pulse"></span>
-                  <span class="hotspot-num">3</span>
-                </button>
-
-                <button type="button" class="hotspot" style="left: 23%; top: 34%;" data-hotspot-id="speaker-deskmat" aria-label="Caixa de Som Studio Matte Pink">
-                  <span class="hotspot-pulse"></span>
-                  <span class="hotspot-num">4</span>
-                </button>
-
-                <button type="button" class="hotspot" style="left: 58%; top: 78%;" data-hotspot-id="speaker-deskmat" data-hotspot-variant="deskmat" aria-label="Mousepad Deskmat M-Crest">
-                  <span class="hotspot-pulse"></span>
-                  <span class="hotspot-num">5</span>
-                </button>
-              </div>
-            </div>
+        <div class="setup-canvas">
+          <div class="setup-frame" id="setupFrame">
+            <img
+              src="assets/setup-buu.jpg"
+              alt="Setup completo BUU sobre deskmat com caixa de som, teclado 75%, mouse e controle sem fio"
+              loading="eager"
+            />
+            <button type="button" class="hotspot" style="left: 14%; top: 38%;" data-hotspot="caixa-de-som" aria-label="Caixa de Som">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">Caixa de Som</span>
+            </button>
+            <button type="button" class="hotspot" style="left: 44%; top: 53%;" data-hotspot="teclado" aria-label="Teclado 75%">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">Teclado 75%</span>
+            </button>
+            <button type="button" class="hotspot" style="left: 69%; top: 26%;" data-hotspot="mouse" aria-label="Mouse Sem Fio + Dock">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">Mouse + Dock</span>
+            </button>
+            <button type="button" class="hotspot" style="left: 84%; top: 27%;" data-hotspot="controle" aria-label="Controle Sem Fio + Dock">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">Controle + Dock</span>
+            </button>
           </div>
 
-          <!-- Active Hotspot Editorial Info Card -->
-          <div class="hotspot-card" id="hotspotCard" aria-live="polite">
-            <div class="hotspot-card-meta">
-              <span class="hotspot-badge" id="hotspotBadge">PERIFÉRICO 01</span>
-              <span class="hotspot-price" id="hotspotPrice">R$ 1.290</span>
-            </div>
-            <h3 class="hotspot-title" id="hotspotTitle">Mouse Wireless 26K c/ Dock</h3>
-            <p class="hotspot-desc" id="hotspotDesc">Chassi ultra-leve 58g em rosa chiclete fosco com base magnética M-Crest em ouro escovado.</p>
+          <div class="hotspot-card" id="hotspotCard">
+            <span class="hotspot-kicker" id="hotspotCode">SEM FIO 2.4 GHZ · DONGLE USB</span>
+            <h3 id="hotspotTitle">Teclado Mecânico 75%</h3>
+            <p id="hotspotDesc">Alumínio anodizado preto fosco com filete lateral champagne, placa dourada e armazenamento magnético para o dongle 2.4 GHz.</p>
             <div class="hotspot-actions">
-              <button type="button" class="btn-small-primary" id="hotspotOpenModal">Inspecionar 360°</button>
-              <button type="button" class="btn-small-ghost" id="hotspotQuickAdd">+ Cofre</button>
+              <button type="button" class="btn-small btn-small-primary" id="hotspotExplore3dBtn">Explorar em 3D ↑</button>
+              <button type="button" class="btn-small btn-small-ghost" id="hotspotInspectBtn">Ficha técnica</button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         AIDN.JP-INSPIRED FULL-BLEED KINETIC ARCHIVE GRID (#contents)
-         ========================================================= -->
-    <section class="archive-section" id="contents">
-      <div class="archive-bar">
-        <div class="archive-heading">
-          <span class="archive-eyebrow">ARQUIVO CURADO // <span class="jp">アーカイブ</span></span>
-          <h2>Catálogo Majin Boo Gordo</h2>
-        </div>
-
-        <div class="archive-controls">
-          <div class="filter-pills" role="tablist" aria-label="Filtrar por categoria">
-            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">Tudo</button>
-            <button type="button" class="filter-pill" data-filter="designer" role="tab" aria-selected="false">Designer</button>
-            <button type="button" class="filter-pill" data-filter="perifericos" role="tab" aria-selected="false">Periféricos</button>
-            <button type="button" class="filter-pill" data-filter="1-of-1" role="tab" aria-selected="false">1-of-1</button>
-          </div>
-
-          <label class="search-box">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="search" id="archiveSearch" placeholder="Buscar peça, material ou código..." aria-label="Buscar no arquivo" />
-          </label>
-        </div>
-      </div>
-
-      <!-- Full-bleed edge-to-edge kinetic grid -->
-      <div class="contents-grid" id="contentsGrid" aria-live="polite"></div>
-
-      <div class="empty-state" id="emptyState" hidden>
-        <p>Nenhuma peça encontrada para o filtro atual.</p>
-        <button type="button" class="btn-ghost" id="resetFilters">Limpar filtros</button>
       </div>
     </section>
   </main>
 
-  <!-- Minimalist Editorial Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-left">
-        <span class="footer-brand">BUU ARCHIVE // <span class="jp">魔人ブウ</span></span>
-        <p class="footer-note">Projeto conceitual independente dedicado à estética e silhueta de Fat Majin Buu. Sem vínculo comercial oficial.</p>
+        <span class="footer-brand">BUU // HARDWARE STUDIO</span>
+        <p class="footer-note">Periféricos sem fio com dongle 2.4 GHz · Mouse · Controle · Teclado · Caixa de Som</p>
       </div>
       <div class="footer-right">
-        <span>ED. 2026 — ARQUIVO ESTÁTICO</span>
-        <a href="#top" class="back-to-top">Voltar ao topo ↑</a>
+        <button type="button" class="btn-small btn-small-ghost" id="scrollTopBtn">Voltar ao topo ↑</button>
       </div>
     </div>
   </footer>
 
-  <!-- =========================================================
-       INTERACTIVE 360° PRODUCT MODAL
-       ========================================================= -->
-  <div class="modal-backdrop" id="productModalBackdrop" hidden></div>
-  <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Fechar janela do produto">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-
-    <div class="modal-grid">
-      <!-- Interactive 360° Preview Stage -->
-      <div class="modal-stage-col">
-        <div class="modal-3d-viewport" id="modalSpinStage" tabindex="0" aria-label="Visualização 360 graus do produto. Arraste para girar.">
-          <div class="modal-3d-card" id="modalSpinCard">
-            <div class="modal-3d-face modal-3d-front" id="modalFrontFace"></div>
-            <div class="modal-3d-face modal-3d-back" id="modalBackFace"></div>
-          </div>
-        </div>
-
-        <div class="modal-spin-controls">
-          <button type="button" class="spin-ctrl-btn" id="spinLeftBtn" aria-label="Girar 45 graus à esquerda">−45°</button>
-          <button type="button" class="spin-ctrl-btn is-accent" id="spinAutoBtn" aria-pressed="false">Auto 360°</button>
-          <button type="button" class="spin-ctrl-btn" id="spinRightBtn" aria-label="Girar 45 graus à direita">+45°</button>
-          <button type="button" class="spin-ctrl-btn" id="spinResetBtn" aria-label="Resetar rotação">0°</button>
-          <span class="modal-deg-badge" id="modalDegBadge">0°</span>
-        </div>
-      </div>
-
-      <!-- Product Editorial Details -->
-      <div class="modal-info-col">
-        <div class="modal-kicker-row">
-          <span class="modal-code" id="modalCode">#01</span>
-          <span class="modal-tag" id="modalTag">DESIGNER</span>
-        </div>
-
-        <h2 class="modal-title" id="modalTitle">Nome da Peça</h2>
-        <div class="modal-price" id="modalPrice">R$ 0</div>
-        <p class="modal-desc" id="modalDesc"></p>
-
-        <div class="modal-block">
-          <span class="block-label" id="modalOptionLabel">Tamanho / Edição</span>
-          <div class="option-pills" id="modalOptions"></div>
-        </div>
-
-        <div class="modal-block provenance-box">
-          <span class="block-label">Notas de Proveniência</span>
-          <p class="provenance-text" id="modalProvenance"></p>
-        </div>
-
-        <div class="modal-cta-row">
-          <button type="button" class="btn-primary btn-full" id="modalAddVault">Adicionar ao Cofre</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       COFRE (VAULT) SLIDE-OUT DRAWER
-       ========================================================= -->
+  <!-- Cofre (Vault Reservation Drawer) -->
   <div class="drawer-backdrop" id="vaultBackdrop" hidden></div>
-  <aside class="slide-drawer vault-drawer" id="vaultDrawer" aria-label="Cofre de Reserva" aria-hidden="true">
-    <div class="drawer-header">
-      <div>
-        <span class="drawer-eyebrow">COFRE // <span class="jp">金庫</span></span>
-        <h2 class="drawer-title">Peças Selecionadas</h2>
-      </div>
-      <button class="icon-btn" id="vaultClose" type="button" aria-label="Fechar Cofre">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
+  <aside class="drawer drawer-right" id="vaultDrawer" aria-label="Seu cofre" hidden>
+    <div class="drawer-head">
+      <span class="drawer-title">Cofre de Reserva</span>
+      <button type="button" class="icon-btn" id="vaultClose" aria-label="Fechar cofre">✕</button>
     </div>
 
-    <div class="vault-body" id="vaultItems"></div>
+    <div class="vault-body" id="vaultBody"></div>
 
     <div class="vault-confirmation" id="vaultConfirmation" hidden>
-      <div class="confirm-icon">M</div>
-      <h3>Reserva Registrada</h3>
-      <p>Protocolo do Cofre gerado com sucesso. Nossa curadoria entrará em contato para validação do lote.</p>
-      <div class="confirm-code" id="confirmCode">BUU-2026-0000</div>
-      <button type="button" class="btn-ghost" id="confirmDoneBtn">Continuar no Arquivo</button>
+      <div class="confirm-icon">✓</div>
+      <h3>Reserva Confirmada</h3>
+      <p>Sua alocação na série BUU foi registrada com sucesso.</p>
+      <div class="confirm-code" id="confirmCode">BUU-0000</div>
+      <button type="button" class="btn-primary" id="confirmDoneBtn">Continuar explorando</button>
     </div>
 
     <div class="vault-footer" id="vaultFooter">
       <div class="vault-totals">
-        <div class="total-row">
-          <span>Subtotal</span>
-          <span id="vaultSubtotal">R$ 0</span>
-        </div>
-        <div class="total-row muted">
-          <span>Frete Segurado (Curadoria)</span>
-          <span>Cortesia</span>
-        </div>
-        <div class="total-row grand">
-          <span>Total Estimado</span>
-          <span id="vaultTotal">R$ 0</span>
-        </div>
+        <div class="total-row"><span>Subtotal</span><strong id="vaultSubtotal">R$ 0</strong></div>
+        <div class="total-row muted"><span>Envio segurado</span><span>Cortesia</span></div>
+        <div class="total-row grand"><span>Total</span><strong id="vaultTotal">R$ 0</strong></div>
       </div>
-      <button type="button" class="btn-primary btn-full" id="vaultReserveBtn">Solicitar Reserva no Cofre</button>
+      <button type="button" class="btn-primary btn-full" id="checkoutBtn">Finalizar Reserva</button>
     </div>
   </aside>
 
-  <script src="./vendor/gsap.min.js" defer></script>
-  <script src="./vendor/ScrollTrigger.min.js" defer></script>
-  <script src="./app.js" defer></script>
-  <script src="./buu-m1-sequence.js" defer></script>
+  <!-- Interactive 360° Product Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <section
+    class="product-modal"
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Fechar detalhes">✕</button>
+
+    <div class="modal-grid">
+      <div class="modal-stage-col">
+        <div class="modal-3d-viewport" id="modalViewport" title="Arraste para girar">
+          <div class="modal-3d-card" id="modalCard3d">
+            <div class="modal-3d-face modal-3d-front" id="modalFrontMedia"></div>
+            <div class="modal-3d-face modal-3d-back" id="modalBackCard"></div>
+          </div>
+        </div>
+
+        <div class="modal-spin-controls" aria-label="Controles de visualização">
+          <button type="button" class="spin-ctrl-btn" data-rot="0">Frente</button>
+          <button type="button" class="spin-ctrl-btn" data-rot="-35">Esquerda</button>
+          <button type="button" class="spin-ctrl-btn" data-rot="35">Direita</button>
+          <button type="button" class="spin-ctrl-btn" data-rot="180">Ficha Verso</button>
+          <button type="button" class="spin-ctrl-btn is-accent" id="autoSpinBtn" aria-pressed="false">↻ Auto-Giro</button>
+          <span class="modal-deg-badge" id="modalDegBadge">0°</span>
+        </div>
+      </div>
+
+      <div class="modal-info-col">
+        <div class="modal-kicker-row">
+          <span class="modal-code" id="modalCode">SEM FIO 2.4 GHZ</span>
+          <span class="modal-tag" id="modalTag">DONGLE USB</span>
+        </div>
+        <h2 class="modal-title" id="modalTitle">Mouse Sem Fio + Dock</h2>
+        <div class="modal-price" id="modalPrice">R$ 890</div>
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="modal-block">
+          <span class="block-label" id="modalOptionsLabel">Versão / Kit</span>
+          <div class="option-pills" id="modalOptions"></div>
+        </div>
+
+        <div class="modal-block">
+          <span class="block-label">Especificações</span>
+          <ul class="spec-list" id="modalSpecs"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-primary btn-full" id="modalAddBtn">Adicionar ao Cofre</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+  <script src="buu-m1-sequence.js"></script>
 </body>
 </html>
