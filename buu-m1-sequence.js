@@ -303,20 +303,33 @@
       window.dispatchEvent(new CustomEvent("buu:itemchange", { detail: { itemId } }));
     }
 
+    function getChapterTop() {
+      return Math.max(0, Math.round(chapter.getBoundingClientRect().top + window.scrollY));
+    }
+
     async function switchItem(rawId, opts = {}) {
       const nextId = resolveItemId(rawId);
       activeItemId = nextId;
       manualOverride = false;
+      progress = prefersReduced ? 1.0 : 0.0;
       syncActiveUI(nextId);
+      updateCaptions(nextId, progress);
 
       const entry = ensureStore(nextId);
       if (!entry.firstReady && loaderEl) {
         loaderEl.style.display = "grid";
       }
 
-      if (opts.scrollIntoStage) {
-        const targetTop = chapter.offsetTop;
-        window.scrollTo({ top: targetTop, behavior: prefersReduced ? "auto" : "smooth" });
+      const targetTop = getChapterTop();
+      const shouldReset = opts.resetStage !== false;
+      if (shouldReset && window.scrollY > targetTop) {
+        window.scrollTo({ top: targetTop, behavior: "instant" });
+      } else if (opts.scrollIntoStage) {
+        window.scrollTo({ top: targetTop, behavior: prefersReduced ? "instant" : "smooth" });
+      }
+
+      if (entry.firstReady) {
+        drawFrame();
       }
 
       const fullP = preloadItem(nextId);
@@ -334,8 +347,12 @@
         const raw = el.getAttribute("data-switch-item") || el.getAttribute("data-item-card");
         if (!raw) return;
         if (el.tagName === "A") e.preventDefault();
-        const shouldScroll = el.hasAttribute("data-item-card") || el.closest(".header-nav") || el.closest("#menuDrawer");
-        switchItem(raw, { scrollIntoStage: Boolean(shouldScroll) });
+        const shouldScroll =
+          el.hasAttribute("data-item-card") ||
+          el.closest(".header-nav") ||
+          el.closest("#menuDrawer") ||
+          el.closest(".hw-stage-tabs");
+        switchItem(raw, { scrollIntoStage: Boolean(shouldScroll), resetStage: true });
       });
     });
 
